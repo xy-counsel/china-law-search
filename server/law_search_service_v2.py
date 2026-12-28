@@ -1879,7 +1879,8 @@ async def verify_law_citations(payload: VerifyRequest, client_id: str = Depends(
                 version=(item or {}).get("version"),
                 # 未命中也要给「最接近的现行条号」，供调用方提示改用正确条号
                 renumber_candidates=(item or {}).get("renumber_candidates"),
-                candidates=(item or {}).get("candidates"),
+                # 未命中时给「库里相近的法名」，供调用方提示改用正确法名
+                candidates=(item or {}).get("candidates") or _law_name_suggestions(law_name, 5),
             ))
             continue
 
@@ -1992,6 +1993,7 @@ def _build_verify_result(
     previous_content: str | None = None,
     previous_article_number: str | None = None,
     renumber_candidates: list | None = None,
+    candidates: list | None = None,
 ) -> dict:
     """构建校验结果，确保所有字段都返回。
 
@@ -2047,6 +2049,7 @@ def _build_verify_result(
         "previous_content": previous_content,
         "previous_article_number": previous_article_number,
         "renumber_candidates": renumber_candidates or [],
+        "candidates": candidates or [],
     }
 
 
