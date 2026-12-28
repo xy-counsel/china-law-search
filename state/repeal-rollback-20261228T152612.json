@@ -1,0 +1,138 @@
+{
+ "generated_at": "2026-12-28T15:26:12",
+ "note": "按 versions[].before_status 把版本改回去，条文按其 version_id 批量恢复为 effective",
+ "versions": [
+  {
+   "version_id": 1347,
+   "norm_name": "云南省珍贵树种保护条例",
+   "before_status": "effective",
+   "decision": "云南省人民代表大会常务委员会关于废止和修改云南省珍贵树种保护条例等19件地方性法规的决定"
+  },
+  {
+   "version_id": 978,
+   "norm_name": "云南省农业环境保护条例",
+   "before_status": "effective",
+   "decision": "云南省人民代表大会常务委员会关于废止和修改云南省珍贵树种保护条例等19件地方性法规的决定"
+  },
+  {
+   "version_id": 1424,
+   "norm_name": "云南省自然保护区管理条例",
+   "before_status": "effective",
+   "decision": "云南省人民代表大会常务委员会关于废止和修改云南省珍贵树种保护条例等19件地方性法规的决定"
+  },
+  {
+   "version_id": 1033,
+   "norm_name": "云南省地质环境保护条例",
+   "before_status": "effective",
+   "decision": "云南省人民代表大会常务委员会关于废止和修改云南省珍贵树种保护条例等19件地方性法规的决定"
+  },
+  {
+   "version_id": 1315,
+   "norm_name": "云南省清洁生产促进条例",
+   "before_status": "effective",
+   "decision": "云南省人民代表大会常务委员会关于废止和修改云南省珍贵树种保护条例等19件地方性法规的决定"
+  },
+  {
+   "version_id": 1316,
+   "norm_name": "云南省渔业条例",
+   "before_status": "effective",
+   "decision": "云南省人民代表大会常务委员会关于废止和修改云南省珍贵树种保护条例等19件地方性法规的决定"
+  },
+  {
+   "version_id": 1025,
+   "norm_name": "云南省国家公园管理条例",
+   "before_status": "effective",
+   "decision": "云南省人民代表大会常务委员会关于废止和修改云南省珍贵树种保护条例等19件地方性法规的决定"
+  },
+  {
+   "version_id": 2288,
+   "norm_name": "包头市城镇开发边界管理条例",
+   "before_status": "effective",
+   "decision": "包头市人民代表大会常务委员会关于废止包头市城镇开发边界管理条例包头市志愿服务条例的决定"
+  },
+  {
+   "version_id": 2298,
+   "norm_name": "包头市志愿服务条例",
+   "before_status": "effective",
+   "decision": "包头市人民代表大会常务委员会关于废止包头市城镇开发边界管理条例包头市志愿服务条例的决定"
+  },
+  {
+   "version_id": 4568,
+   "norm_name": "四川省长江水源涵养保护条例",
+   "before_status": "effective",
+   "decision": "四川省人民代表大会常务委员会关于修改和废止部分地方性法规的决定"
+  },
+  {
+   "version_id": 35618,
+   "norm_name": "四川省绿化条例",
+   "before_status": "effective",
+   "decision": "四川省人民代表大会常务委员会关于修改和废止部分地方性法规的决定"
+  },
+  {
+   "version_id": 4569,
+   "norm_name": "四川省长江防护林体系管理条例",
+   "before_status": "effective",
+   "decision": "四川省人民代表大会常务委员会关于修改和废止部分地方性法规的决定"
+  },
+  {
+   "version_id": 4429,
+   "norm_name": "四川省天然林保护条例",
+   "before_status": "effective",
+   "decision": "四川省人民代表大会常务委员会关于修改和废止部分地方性法规的决定"
+  },
+  {
+   "version_id": 4414,
+   "norm_name": "四川省地质环境管理条例",
+   "before_status": "effective",
+   "decision": "四川省人民代表大会常务委员会关于修改和废止部分地方性法规的决定"
+  },
+  {
+   "version_id": 4542,
+   "norm_name": "四川省自然保护区管理条例",
+   "before_status": "effective",
+   "decision": "四川省人民代表大会常务委员会关于修改和废止部分地方性法规的决定"
+  },
+  {
+   "version_id": 4514,
+   "norm_name": "四川省环境保护条例",
+   "before_status": "effective",
+   "decision": "四川省人民代表大会常务委员会关于修改和废止部分地方性法规的决定"
+  },
+  {
+   "version_id": 6900,
+   "norm_name": "山南市实施河长制湖长制条例",
+   "before_status": "effective",
+   "decision": "山南市人民代表大会常务委员会关于修改山南市羊卓雍错保护条例等4件地方性法规和废止山南市实施河长制湖长制条例等2件地方性法规的决定"
+  },
+  {
+   "version_id": 6904,
+   "norm_name": "山南市砂石料开采管理条例",
+   "before_status": "effective",
+   "decision": "山南市人民代表大会常务委员会关于修改山南市羊卓雍错保护条例等4件地方性法规和废止山南市实施河长制湖长制条例等2件地方性法规的决定"
+  },
+  {
+   "version_id": 9050,
+   "norm_name": "拉萨市水资源条例",
+   "before_status": "effective",
+   "decision": "拉萨市人民代表大会常务委员会关于修改拉萨市市容环境卫生管理条例等5件地方性法规和废止拉萨市水资源条例的决定"
+  },
+  {
+   "version_id": 12361,
+   "norm_name": "河南蒙古族自治县生态环境保护条例",
+   "before_status": "effective",
+   "decision": "河南蒙古族自治县人民代表大会关于废止河南蒙古族自治县生态环境保护条例的决定"
+  },
+  {
+   "version_id": 17208,
+   "norm_name": "西宁市城市建设档案管理条例",
+   "before_status": "effective",
+   "decision": "西宁市人民代表大会常务委员会关于修改和废止部分地方性法规的决定"
+  },
+  {
+   "version_id": 38546,
+   "norm_name": "青海省人民代表大会常务委员会关于禁止非法猎捕、交易和食用野生动物的决定",
+   "before_status": "effective",
+   "decision": "青海省人民代表大会常务委员会关于修改青海省国家生态文明高地建设条例和废止青海省人民代表大会常务委员会关于禁止非法猎捕、交易和食用野生动物的决定的决定"
+  }
+ ]
+}
