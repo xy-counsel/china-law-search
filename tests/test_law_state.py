@@ -19,6 +19,7 @@ import sqlite3
 import sys
 import tempfile
 import unittest
+from unittest import mock
 
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
@@ -244,6 +245,44 @@ class LawStateTestCase(unittest.TestCase):
         result = self.store.get_article(name, 99)
 
         self.assertEqual(result["error"], "not_found")
+
+    # ---------- 短名（简称）不应回退去扫百万行的 law_articles ----------
+
+    def test_short_name_resolves_through_law_versions_without_full_scan(self):
+        """别人反馈的 15 秒卡顿回归：get_article('公司法') 这类简称必须走 norm_name 快路径。
+
+        库里的 law_versions 只有三万多行且 norm_name 有索引；旧的回退分支会去扫
+        law_articles（一百多万行，4GB 级）的 LIKE，一次十几秒。这里把回退函数钉死：
+        只要 get_article 调了 resolve_law_name 就报错。
+        """
+        self.conn.execute(
+            "INSERT INTO law_versions(id, law_name, norm_name, law_type, law_type_label, "
+            "publish_date, effective_date, source_file, article_count, status, batch_id, created_at) "
+            "VALUES (?,?,?,?,?,?,?,?,?,?,?,?)",
+            (1, "中华人民共和国测试短名法", "测试短名法", "law", "法律",
+             "2020-01-01", "2020-01-01", "test.md", 1, "effective",
+             "test-batch", "2026-01-01T00:00:00Z"),
+        )
+        self.conn.execute(
+            "INSERT INTO law_articles(version_id, law_name, law_type, law_type_label, "
+            "article_number, article_number_num, article_suffix, article, content, "
+            "publish_date, effective_date, status, repeal_date, repeal_reason, source_file) "
+            "VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)",
+            (1, "中华人民共和国测试短名法", "law", "法律", "第1条", 1, "", "第1条", "第一条内容",
+             "", "", "effective", "", "", "test.md"),
+        )
+        self.conn.commit()
+
+        with mock.patch.object(
+            self.store, "resolve_law_name",
+            side_effect=AssertionError("短名不该回退到 law_articles 全表扫描"),
+        ):
+            result = self.store.get_article("测试短名法", 1)
+
+        self.assertEqual(result["law_name"], "中华人民共和国测试短名法")
+        self.assertEqual(result["article_number"], "第1条")
+        self.assertEqual(result["article_status"], law_state.ARTICLE_IN_FORCE)
+        self.assertTrue(result["citation_valid"])
 
 
 if __name__ == "__main__":
